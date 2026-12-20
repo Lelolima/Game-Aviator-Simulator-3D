@@ -5,6 +5,14 @@
 > cenas, prefabs, modelos ou sons), portanto não é possível abrir e jogar diretamente.
 > As descrições abaixo são o design pretendido; veja "O que está implementado" para o que existe no código.
 
+## Demo local: orientação de aeronave
+
+[![Ilustração animada dos três eixos geométricos de uma aeronave: arfagem, rolagem e guinada.](docs/attitude-preview.svg)](docs/attitude-preview.svg)
+
+Baixe ou clone o repositório e abra [docs/orientacao.html](docs/orientacao.html) no navegador. Use os três controles para girar o polígono da aeronave e **Zerar ângulos** para voltar à posição inicial. O painel funciona sem instalar Unity, sem internet e sem enviar dados.
+
+O SVG é ilustrativo. O painel interativo demonstra **geometria e projeção**, não reproduz a física, missões ou scripts C# do Unity.
+
 ## Visão Geral
 Aviator Simulator 3D é um simulador de voo realista que oferece uma experiência imersiva de pilotagem de aeronaves. O jogo combina física de voo realista, gráficos detalhados e um sistema de missões envolvente para proporcionar uma experiência completa de simulação de voo.
 

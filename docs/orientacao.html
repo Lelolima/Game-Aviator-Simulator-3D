@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Orientação geométrica de aeronave</title>
+  <style>
+  *{box-sizing:border-box}body{color:#f1f5f9;background:#0b1728;font:1rem system-ui,sans-serif;line-height:1.5;margin:0;padding:1.25rem}main{max-width:58rem;margin:auto}h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.1}h2{font-size:1.15rem}.tag{color:#9addf4;font-weight:700;letter-spacing:.08em}.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem;margin-top:2rem}.card{padding:1.2rem;border:1px solid #34506a;border-radius:1rem;background:#11243a}svg{width:100%;height:auto;display:block;background:#0c1b30;border-radius:.6rem}fieldset{border:0;margin:0;padding:0}legend{font-weight:700;font-size:1.15rem;margin-bottom:1rem}label{display:flex;justify-content:space-between;gap:1rem;font-weight:600}input{width:100%;accent-color:#8fe2fc;margin:0 0 1rem}output{min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}button{color:#061524;background:#a3e8fa;border:0;border-radius:.5rem;font:inherit;font-weight:700;padding:.55rem .9rem;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #fbbf24;outline-offset:4px}.hint{color:#bed0e4;font-size:.9rem} @media(max-width:42rem){.layout{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <p class="tag">DEMONSTRAÇÃO LOCAL · GEOMETRIA</p>
+  <h1>Orientação de aeronave</h1>
+  <p>Gire um polígono em três eixos e observe a projeção na tela. Não é um simulador de voo, não reproduz resultados externos e não depende do Unity.</p>
+  <div class="layout">
+    <section class="card" aria-label="Projeção da aeronave">
+      <svg viewBox="0 0 460 300" role="img" aria-labelledby="svg-title svg-desc">
+        <title id="svg-title">Polígono geométrico da aeronave em projeção oblíqua</title>
+        <desc id="svg-desc">A forma gira conforme os valores numéricos de arfagem, rolagem e guinada.</desc>
+        <path d="M0 150h460 M230 0v300 M0 75h460 M0 225h460 M115 0v300 M345 0v300" stroke="#294460" fill="none"/>
+        <polygon id="airframe" fill="#79d9ef" stroke="#dbf8ff" stroke-width="3" stroke-linejoin="round"/>
+        <line id="axis" stroke="#07182a" stroke-width="3" stroke-dasharray="6 4"/>
+      </svg>
+      <p class="hint">Vista oblíqua. A grade é uma referência visual fixa, não é um horizonte de voo.</p>
+    </section>
+    <section class="card" aria-label="Controles">
+      <fieldset>
+        <legend>Ângulos em graus</legend>
+        <label for="pitch">Arfagem <output id="pitch-value" for="pitch">0°</output></label>
+        <input type="range" id="pitch" min="-45" max="45" value="0">
+        <label for="roll">Rolagem <output id="roll-value" for="roll">0°</output></label>
+        <input type="range" id="roll" min="-60" max="60" value="0">
+        <label for="yaw">Guinada <output id="yaw-value" for="yaw">0°</output></label>
+        <input type="range" id="yaw" min="-90" max="90" value="0">
+        <button type="button" id="reset">Zerar ângulos</button>
+      </fieldset>
+    </section>
+  </div>
+</main>
+<script>
+  'use strict';
+  const shape = [[0,0,105],[13,0,38],[108,0,-19],[105,0,-35],[16,0,-23],[15,0,-64],[42,0,-89],[39,0,-98],[0,0,-88],[-39,0,-98],[-42,0,-89],[-15,0,-64],[-16,0,-23],[-105,0,-35],[-108,0,-19],[-13,0,38]];
+  const controls = ['pitch','roll','yaw'].map((id) => document.getElementById(id));
+  const radians = Math.PI / 180;
+  const aircraft = document.getElementById('airframe');
+  const axis = document.getElementById('axis');
+
+  function render() {
+    const [p,r,w] = controls.map((control) => {
+      document.getElementById(control.id+'-value').value = control.value+'°';
+      control.setAttribute('aria-valuetext', control.value+' graus');
+      return Number(control.value)*radians;
+    });
+    const project = ([x,y,z]) => {
+      // Roll around longitudinal Z, pitch around lateral X, yaw around vertical Y.
+      [x,y] = [x*Math.cos(r)-y*Math.sin(r),x*Math.sin(r)+y*Math.cos(r)];
+      [y,z] = [y*Math.cos(p)-z*Math.sin(p),y*Math.sin(p)+z*Math.cos(p)];
+      [x,z] = [x*Math.cos(w)+z*Math.sin(w),-x*Math.sin(w)+z*Math.cos(w)];
+      return [230+x+z*0.24,153-y-z*0.75].map((value)=>value.toFixed(2));
+    };
+    aircraft.setAttribute('points',shape.map((point)=>project(point).join(',')).join(' '));
+    const [x1,y1]=project([0,0,76]),[x2,y2]=project([0,0,-74]);
+    for(const [name,value] of Object.entries({x1,y1,x2,y2})) axis.setAttribute(name,value);
+  }
+  controls.forEach((control)=>control.addEventListener('input',render));
+  document.getElementById('reset').addEventListener('click',()=>{controls.forEach((control)=>{control.value='0';});render();});
+  render();
+</script>
+</body>
+</html>

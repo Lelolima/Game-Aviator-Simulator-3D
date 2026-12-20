@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 310" role="img" aria-labelledby="title desc">
+<title id="title">Orientação geométrica de aeronave</title><desc id="desc">Diagrama animado com três eixos: arfagem inclina o nariz, rolagem inclina as asas e guinada vira o nariz. Ilustração do painel local.</desc>
+<style>.frame{animation:route 4s steps(1,end) 1}@keyframes route{0%{transform:translateX(0)} 33%{transform:translateX(275px)} 66%,100%{transform:translateX(550px)}}@media(prefers-reduced-motion:reduce){.frame{animation:none}}</style>
+<rect width="920" height="310" rx="22" fill="#0b182b"/><text x="42" y="48" fill="#8ee5fc" font-size="15" font-family="sans-serif">PAINEL LOCAL · ORIENTAÇÃO GEOMÉTRICA</text><text x="42" y="88" fill="#f1f5f9" font-size="28" font-weight="700" font-family="sans-serif">Três eixos de rotação</text>
+<g fill="#172c42"><rect x="42" y="114" width="266" height="126" rx="12"/><rect x="317" y="114" width="266" height="126" rx="12"/><rect x="592" y="114" width="266" height="126" rx="12"/></g>
+<rect class="frame" x="42" y="114" width="266" height="126" rx="12" fill="none" stroke="#83ddf8" stroke-width="3"/>
+<g fill="#e0f2fe" font-size="20" font-weight="700" font-family="sans-serif"><text x="58" y="161">01 · Arfagem</text><text x="333" y="161">02 · Rolagem</text><text x="608" y="161">03 · Guinada</text></g>
+<g fill="#bdd0e3" font-size="16" font-family="sans-serif"><text x="58" y="195">Inclina o nariz</text><text x="333" y="195">Inclina as asas</text><text x="608" y="195">Vira o nariz</text><text x="42" y="278">A interação real ocorre no painel HTML local, sem física de voo.</text></g>
+</svg>
